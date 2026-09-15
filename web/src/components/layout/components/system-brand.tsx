@@ -24,6 +24,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from '@/components/ui/sidebar'
+import { APP_BRAND_NAME, normalizeBrandName } from '@/config/brand'
 import { useStatus } from '@/hooks/use-status'
 import { useSystemConfig } from '@/hooks/use-system-config'
 import { cn } from '@/lib/utils'
@@ -51,7 +52,9 @@ export function SystemBrand(props: SystemBrandProps) {
   const { logo } = useSystemConfig()
 
   const variant = props.variant ?? 'sidebar'
-  const name = status?.system_name || props.defaultName || 'New API'
+  const name = status?.system_name
+    ? normalizeBrandName(status.system_name)
+    : props.defaultName || APP_BRAND_NAME
   const version =
     status?.version || props.defaultVersion || t('Unknown version')
 

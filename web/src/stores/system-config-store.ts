@@ -19,6 +19,7 @@ For commercial licensing, please contact support@quantumnous.com
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
+import { normalizeBrandName } from '@/config/brand'
 import { DEFAULT_SYSTEM_NAME, DEFAULT_LOGO } from '@/lib/constants'
 
 export type CurrencyDisplayType = 'USD' | 'CNY' | 'TOKENS' | 'CUSTOM'
@@ -99,6 +100,25 @@ export const useSystemConfigStore = create<SystemConfigState>()(
         config: state.config,
         loadedLogoUrl: state.loadedLogoUrl,
       }),
+      // Snapshots written before the deployment brand changed still carry the
+      // upstream product name; normalize them on load so a stale cache cannot
+      // resurface it while the status request is in flight or offline.
+      merge: (persisted, current) => {
+        const stored = persisted as Partial<SystemConfigState> | undefined
+        const config = stored?.config
+        if (!config) {
+          return current
+        }
+        return {
+          ...current,
+          ...stored,
+          config: {
+            ...current.config,
+            ...config,
+            systemName: normalizeBrandName(config.systemName),
+          },
+        }
+      },
     }
   )
 )

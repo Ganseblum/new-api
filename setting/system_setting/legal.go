@@ -7,9 +7,10 @@ type LegalSettings struct {
 	PrivacyPolicy string `json:"privacy_policy"`
 }
 
+// 默认启用站点的用户协议与隐私政策；管理员清空对应字段即视为关闭该文档。
 var defaultLegalSettings = LegalSettings{
-	UserAgreement: "",
-	PrivacyPolicy: "",
+	UserAgreement: DefaultUserAgreement,
+	PrivacyPolicy: DefaultPrivacyPolicy,
 }
 
 func init() {
