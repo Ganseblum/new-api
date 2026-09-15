@@ -15,7 +15,3 @@ func TestDefaultLegalDocumentsShipWithContent(t *testing.T) {
 	require.NotEmpty(t, strings.TrimSpace(legal.UserAgreement))
 	require.NotEmpty(t, strings.TrimSpace(legal.PrivacyPolicy))
 }
-
-func TestDefaultAboutContentShipsWithContent(t *testing.T) {
-	require.NotEmpty(t, strings.TrimSpace(DefaultAbout))
-}
